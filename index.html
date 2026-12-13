@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b55">
+<title>My English World</title>
+<style>
+:root{
+ --green:#176b55;--light:#eaf6f0;--blue:#2875c7;
+ --orange:#e58a27;--purple:#7955b5;
+ --bg:#f5f8f6;--white:#fff;--text:#24332d;
+ --muted:#718078;--border:#e4ebe6;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+header{
+ background:var(--green);color:white;padding:22px 18px;
+ border-radius:0 0 24px 24px;
+}
+header h1{margin:0;font-size:24px}
+header p{margin:7px 0 0;font-size:13px;color:#d8eee5}
+.container{max-width:750px;margin:auto;padding:16px}
+.welcome{
+ background:white;padding:17px;border-radius:17px;
+ box-shadow:0 3px 12px #00000008;margin-bottom:15px;
+}
+.welcome h2{margin:0 0 6px;font-size:19px}
+.muted{color:var(--muted);font-size:13px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:15px 0;
+}
+.stat{
+ background:white;border-radius:14px;padding:13px 7px;
+ text-align:center;border:1px solid var(--border);
+}
+.stat strong{display:block;font-size:23px;color:var(--green)}
+.stat span{font-size:11px;color:var(--muted)}
+.progress{
+ height:9px;background:#e8eee9;border-radius:20px;
+ overflow:hidden;margin-top:9px;
+}
+.progress div{height:100%;background:#269b75;width:0%}
+.tabs{
+ display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px;
+}
+.tab{
+ border:0;border-radius:22px;padding:11px 15px;
+ background:white;color:var(--text);white-space:nowrap;
+ font-weight:bold;cursor:pointer;
+}
+.tab.active{background:var(--green);color:white}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:15px;margin-bottom:13px;
+}
+.panel h3{margin:0 0 12px;font-size:17px}
+input,select{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:11px;font-size:15px;background:white;
+}
+.filters{display:flex;gap:8px;margin:10px 0}
+.filters select{flex:1;min-width:0}
+.item{
+ border:1px solid var(--border);border-radius:13px;
+ padding:13px;margin:10px 0;
+}
+.item-top{display:flex;justify-content:space-between;gap:8px}
+.english{font-size:21px;font-weight:bold;color:var(--green)}
+.bengali{font-size:17px;color:var(--blue);margin-top:5px}
+.pron{font-size:12px;color:var(--orange);margin-top:5px}
+.example{font-size:14px;margin-top:10px;line-height:1.6}
+.example small{display:block;color:var(--blue)}
+.badge{
+ display:inline-block;padding:5px 8px;border-radius:20px;
+ font-size:11px;background:var(--light);color:var(--green);
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.btn{
+ border:0;border-radius:9px;padding:9px 12px;
+ cursor:pointer;font-weight:bold;font-size:12px;
+}
+.learn{background:#e2f5e9;color:#187448}
+.review{background:#fff1dc;color:#a45b00}
+.unlearn{background:#f0f1f2;color:#58635d}
+.audio{background:#e8f1ff;color:#2868b4}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.section-title{font-size:18px;margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.hidden{display:none!important}
+@media(min-width:600px){
+ .container{padding:22px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>🌍 My English World</h1>
+ <p>শিখি ইংরেজি, বলি আত্মবিশ্বাসের সাথে!</p>
+</header>
+
+<main class="container">
+ <section class="welcome">
+  <h2>স্বাগতম, ছোট্ট শিক্ষার্থী! 🌟</h2>
+  <div class="muted">প্রতিদিন একটু একটু করে ইংরেজি শিখি।</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="muted" id="progressText">শেখার অগ্রগতি: ০%</div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><strong id="totalCount">0</strong><span>মোট শব্দ</span></div>
+  <div class="stat"><strong id="learnedCount">0</strong><span>শিখেছি</span></div>
+  <div class="stat"><strong id="remainingCount">0</strong><span>বাকি</span></div>
+ </section>
+
+ <nav class="tabs">
+  <button class="tab active" data-tab="vocabulary">📚 Vocabulary</button>
+  <button class="tab" data-tab="sentences">💬 Sentences</button>
+  <button class="tab" data-tab="grammar">✏️ Grammar</button>
+ </nav>
+
+ <section id="vocabulary">
+  <div class="panel">
+   <h3>📖 Vocabulary শেখা</h3>
+   <input id="searchWord" type="search" placeholder="ইংরেজি বা বাংলা শব্দ খুঁজুন...">
+   <div class="filters">
+    <select id="categoryFilter">
+     <option value="all">সব বিভাগ</option>
+    </select>
+    <select id="statusFilter">
+     <option value="all">সব শব্দ</option>
+     <option value="new">শেখানো হয়নি</option>
+     <option value="learned">শিখেছি</option>
+     <option value="review">আবার পড়তে হবে</option>
+    </select>
+   </div>
+   <div id="wordList"></div>
+  </div>
+ </section>
+
+ <section id="sentences" class="hidden">
+  <div class="panel">
+   <h3>💬 প্রয়োজনীয় ইংরেজি বাক্য</h3>
+   <input id="searchSentence" type="search" placeholder="বাক্য খুঁজুন...">
+   <div id="sentenceList"></div>
+  </div>
+ </section>
+
+ <section id="grammar" class="hidden">
+  <div class="panel">
+   <h3>✏️ সহজ Grammar</h3>
+   <div id="grammarList"></div>
+  </div>
+ </section>
+</main>
+
+<footer>My English World · Learn Every Day ❤️</footer>
+
+<script>
+"use strict";
+
+/* প্রাথমিক Vocabulary ডেটা */
+const vocabulary = [
+ {id:"v001",en:"Apple",bn:"আপেল",pron:"অ্যাপল",cat:"ফল",type:"Noun",example:"I eat an apple.",translation:"আমি একটি আপেল খাই।"},
+ {id:"v002",en:"Book",bn:"বই",pron:"বুক",cat:"স্কুল",type:"Noun",example:"This is my book.",translation:"এটি আমার বই।"},
+ {id:"v003",en:"Boy",bn:"ছেলে",pron:"বয়",cat:"মানুষ",type:"Noun",example:"He is a good boy.",translation:"সে একজন ভালো ছেলে।"},
+ {id:"v004",en:"Girl",bn:"মেয়ে",pron:"গার্ল",cat:"মানুষ",type:"Noun",example:"She is a little girl.",translation:"সে একটি ছোট মেয়ে।"},
+ {id:"v005",en:"Water",bn:"পানি",pron:"ওয়াটার",cat:"দৈনন্দিন",type:"Noun",example:"I drink water.",translation:"আমি পানি পান করি।"},
+ {id:"v006",en:"Food",bn:"খাবার",pron:"ফুড",cat:"দৈনন্দিন",type:"Noun",example:"The food is good.",translation:"খাবারটি ভালো।"},
+ {id:"v007",en:"Mother",bn:"মা",pron:"মাদার",cat:"পরিবার",type:"Noun",example:"My mother is kind.",translation:"আমার মা দয়ালু।"},
+ {id:"v008",en:"Father",bn:"বাবা",pron:"ফাদার",cat:"পরিবার",type:"Noun",example:"My father is at home.",translation:"আমার বাবা বাড়িতে আছেন।"},
+ {id:"v009",en:"School",bn:"বিদ্যালয় / স্কুল",pron:"স্কুল",cat:"স্কুল",type:"Noun",example:"I go to school.",translation:"আমি স্কুলে যাই।"},
+ {id:"v010",en:"Teacher",bn:"শিক্ষক",pron:"টিচার",cat:"স্কুল",type:"Noun",example:"My teacher is kind.",translation:"আমার শিক্ষক দয়ালু।"},
+ {id:"v011",en:"Watermelon",bn:"তরমুজ",pron:"ওয়াটারমেলন",cat:"ফল",type:"Noun",example:"I like watermelon.",translation:"আমি তরমুজ পছন্দ করি।"},
+ {id:"v012",en:"Cat",bn:"বিড়াল",pron:"ক্যাট",cat:"প্রাণী",type:"Noun",example:"The cat is sleeping.",translation:"বিড়ালটি ঘুমাচ্ছে।"},
+ {id:"v013",en:"Dog",bn:"কুকুর",pron:"ডগ",cat:"প্রাণী",type:"Noun",example:"The dog can run.",translation:"কুকুরটি দৌড়াতে পারে।"},
+ {id:"v014",en:"Beautiful",bn:"সুন্দর",pron:"বিউটিফুল",cat:"গুণ",type:"Adjective",example:"This is a beautiful flower.",translation:"এটি একটি সুন্দর ফুল।"},
+ {id:"v015",en:"Happy",bn:"খুশি",pron:"হ্যাপি",cat:"অনুভূতি",type:"Adjective",example:"I am happy.",translation:"আমি খুশি।"},
+ {id:"v016",en:"Big",bn:"বড়",pron:"বিগ",cat:"গুণ",type:"Adjective",example:"This is a big house.",translation:"এটি একটি বড় বাড়ি।"},
+ {id:"v017",en:"Small",bn:"ছোট",pron:"স্মল",cat:"গুণ",type:"Adjective",example:"I have a small ball.",translation:"আমার একটি ছোট বল আছে।"},
+ {id:"v018",en:"Eat",bn:"খাওয়া",pron:"ইট",cat:"কাজ",type:"Verb",example:"I eat rice.",translation:"আমি ভাত খাই।"},
+ {id:"v019",en:"Drink",bn:"পান করা",pron:"ড্রিংক",cat:"কাজ",type:"Verb",example:"I drink milk.",translation:"আমি দুধ পান করি।"},
+ {id:"v020",en:"Play",bn:"খেলা",pron:"প্লে",cat:"কাজ",type:"Verb",example:"I play football.",translation:"আমি ফুটবল খেলি।"},
+ {id:"v021",en:"Read",bn:"পড়া",pron:"রিড",cat:"কাজ",type:"Verb",example:"I read a book.",translation:"আমি একটি বই পড়ি।"},
+ {id:"v022",en:"Write",bn:"লেখা",pron:"রাইট",cat:"কাজ",type:"Verb",example:"I write my name.",translation:"আমি আমার নাম লিখি।"},
+ {id:"v023",en:"Sleep",bn:"ঘুমানো",pron:"স্লিপ",cat:"কাজ",type:"Verb",example:"I sleep at night.",translation:"আমি রাতে ঘুমাই।"},
+ {id:"v024",en:"Come",bn:"আসা",pron:"কাম",cat:"কাজ",type:"Verb",example:"Please come here.",translation:"দয়া করে এখানে আসো।"},
+ {id:"v025",en:"Go",bn:"যাওয়া",pron:"গো",cat:"কাজ",type:"Verb",example:"I go home.",translation:"আমি বাড়ি যাই।"}
+];
+
+/* প্রাথমিক Sentence ডেটা */
+const sentences = [
+ {id:"s001",en:"I am happy.",bn:"আমি খুশি।"},
+ {id:"s002",en:"I am hungry.",bn:"আমার ক্ষুধা লেগেছে।"},
+ {id:"s003",en:"I am thirsty.",bn:"আমার পিপাসা পেয়েছে।"},
+ {id:"s004",en:"I am tired.",bn:"আমি ক্লান্ত।"},
+ {id:"s005",en:"I want water.",bn:"আমি পানি চাই।"},
+ {id:"s006",en:"I want to play.",bn:"আমি খেলতে চাই।"},
+ {id:"s007",en:"I want to sleep.",bn:"আমি ঘুমাতে চাই।"},
+ {id:"s008",en:"Please help me.",bn:"দয়া করে আমাকে সাহায্য করো।"},
+ {id:"s009",en:"Thank you very much.",bn:"তোমাকে অনেক ধন্যবাদ।"},
+ {id:"s010",en:"I don't know.",bn:"আমি জানি না।"},
+ {id:"s011",en:"What is your name?",bn:"তোমার নাম কী?"},
+ {id:"s012",en:"My name is ...",bn:"আমার নাম ...।"},
+ {id:"s013",en:"Where are you going?",bn:"তুমি কোথায় যাচ্ছ?"},
+ {id:"s014",en:"I am going to school.",bn:"আমি স্কুলে যাচ্ছি।"},
+ {id:"s015",en:"Can I play?",bn:"আমি কি খেলতে পারি?"},
+ {id:"s016",en:"May I come in?",bn:"আমি কি ভেতরে আসতে পারি?"},
+ {id:"s017",en:"I can do it.",bn:"আমি এটি করতে পারি।"},
+ {id:"s018",en:"Please give me a book.",bn:"দয়া করে আমাকে একটি বই দাও।"},
+ {id:"s019",en:"I love my family.",bn:"আমি আমার পরিবারকে ভালোবাসি।"},
+ {id:"s020",en:"See you tomorrow.",bn:"আগামীকাল দেখা হবে।"}
+];
+
+/* প্রাথমিক Grammar */
+const grammar = [
+ {id:"g001",title:"Pronoun (সর্বনাম)",rule:"নামের পরিবর্তে যে শব্দ ব্যবহার করা হয় তাকে Pronoun বলে।",examples:["I = আমি","You = তুমি / আপনি","He = সে (ছেলে)","She = সে (মেয়ে)","We = আমরা","They = তারা"]},
+ {id:"g002",title:"Am, Is, Are",rule:"বর্তমান অবস্থায় পরিচয় বা অবস্থা বোঝাতে ব্যবহার হয়।",examples:["I am happy. = আমি খুশি।","He is a boy. = সে একজন ছেলে।","She is kind. = সে দয়ালু।","They are students. = তারা শিক্ষার্থী।"]},
+ {id:"g003",title:"A, An, The",rule:"A ও An সাধারণত একবচন গণনাযোগ্য Noun-এর আগে বসে। The নির্দিষ্ট ব্যক্তি বা বস্তুর আগে বসে।",examples:["A book = একটি বই","An apple = একটি আপেল","The sun = সূর্য"]},
+ {id:"g004",title:"This and That",rule:"This = কাছে থাকা একটি জিনিস। That = দূরে থাকা একটি জিনিস।",examples:["This is a pen. = এটি একটি কলম।","That is a tree. = ওটি একটি গাছ।"]},
+ {id:"g005",title:"Have and Has",rule:"Have ও Has দিয়ে মালিকানা বা কোনো কিছু থাকা বোঝায়।",examples:["I have a book. = আমার একটি বই আছে।","He has a ball. = তার একটি বল আছে।"]},
+ {id:"g006",title:"Can",rule:"Can দিয়ে কোনো কাজ করার ক্ষমতা বা অনুমতি বোঝানো যায়।",examples:["I can swim. = আমি সাঁতার কাটতে পারি।","Can I go? = আমি কি যেতে পারি?"]}
+];
+
+const STORAGE_KEY="myEnglishWorld_v1";
+let progress={};
+
+try{
+ progress=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
+}catch(e){progress={};}
+
+function saveProgress(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+ updateStats();
+}
+
+function getStatus(id){
+ return progress[id]||"new";
+}
+
+function updateStatus(id,status){
+ if(status==="new") delete progress[id];
+ else progress[id]=status;
+ saveProgress();
+ renderWords();
+ renderSentences();
+}
+
+function updateStats(){
+ const total=vocabulary.length;
+ const learned=vocabulary.filter(w=>getStatus(w.id)==="learned").length;
+ const percent=total?Math.round(learned/total*100):0;
+ document.getElementById("totalCount").textContent=total;
+ document.getElementById("learnedCount").textContent=learned;
+ document.getElementById("remainingCount").textContent=total-learned;
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent="শেখার অগ্রগতি: "+percent+"%";
+}
+
+function statusLabel(status){
+ if(status==="learned") return "শিখেছি ✓";
+ if(status==="review") return "আবার পড়তে হবে ↻";
+ return "শেখানো হয়নি";
+}
+
+function statusButtons(id){
+ const s=getStatus(id);
+ return `
+ <div class="actions">
+ <button class="btn learn" onclick="updateStatus('${id}','learned')">✓ শিখেছি</button>
+ <button class="btn review" onclick="updateStatus('${id}','review')">↻ আবার পড়তে হবে</button>
+ <button class="btn unlearn" onclick="updateStatus('${id}','new')">শেখানো হয়নি</button>
+ </div>`;
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("এই ব্রাউজারে অডিও সুবিধা পাওয়া যাচ্ছে না।");
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="en-US";
+ utterance.rate=0.8;
+ window.speechSynthesis.speak(utterance);
+}
+
+function renderWords(){
+ const q=document.getElementById("searchWord").value.toLowerCase().trim();
+ const cat=document.getElementById("categoryFilter").value;
+ const filter=document.getElementById("statusFilter").value;
+
+ const results=vocabulary.filter(w=>{
+  const match=(w.en+" "+w.bn+" "+w.pron).toLowerCase().includes(q);
+  const category=cat==="all"||w.cat===cat;
+  const status=filter==="all"||getStatus(w.id)===filter;
+  return match&&category&&status;
+ });
+
+ const list=document.getElementById("wordList");
+ if(!results.length){
+  list.innerHTML='<div class="empty">কোনো শব্দ পাওয়া যায়নি।</div>';
+  return;
+ }
+
+ list.innerHTML=results.map(w=>`
+  <article class="item">
+   <div class="item-top">
+    <div>
+     <div class="english">${w.en}</div>
+     <div class="bengali">${w.bn}</div>
+     <div class="pron">উচ্চারণ: ${w.pron}</div>
+    </div>
+    <span class="badge">${w.type}</span>
+   </div>
+   <div class="example">
+    <span style="color:var(--green);font-weight:bold">${w.example}</span>
+    <small>${w.translation}</small>
+   </div>
+   <div class="muted" style="margin-top:8px">অবস্থা: ${statusLabel(getStatus(w.id))}</div>
+   <div class="actions">
+    <button class="btn audio" onclick="speak('${w.en.replace(/'/g,"\\'")}')">🔊 উচ্চারণ শুনি</button>
+   </div>
+   ${statusButtons(w.id)}
+  </article>
+ `).join("");
+}
+
+function renderSentences(){
+ const q=document.getElementById("searchSentence").value.toLowerCase().trim();
+ const results=sentences.filter(s=>(s.en+" "+s.bn).toLowerCase().includes(q));
+ const list=document.getElementById("sentenceList");
+
+ if(!results.length){
+  list.innerHTML='<div class="empty">কোনো বাক্য পাওয়া যায়নি।</div>';
+  return;
+ }
+
+ list.innerHTML=results.map(s=>`
+  <article class="item">
+   <div class="english" style="font-size:18px">${s.en}</div>
+   <div class="bengali">${s.bn}</div>
+   <div class="muted" style="margin-top:8px">অবস্থা: ${statusLabel(getStatus(s.id))}</div>
+   <div class="actions">
+    <button class="btn audio" onclick="speak('${s.en.replace(/'/g,"\\'")}')">🔊 শুনি</button>
+   </div>
+   ${statusButtons(s.id)}
+  </article>
+ `).join("");
+}
+
+function renderGrammar(){
+ document.getElementById("grammarList").innerHTML=grammar.map(g=>`
+  <article class="item">
+   <div class="english" style="font-size:18px">${g.title}</div>
+   <p style="line-height:1.7">${g.rule}</p>
+   <div style="background:var(--light);padding:10px;border-radius:10px;line-height:1.9">
+    ${g.examples.map(x=>`<div>${x}</div>`).join("")}
+   </div>
+   <div class="muted" style="margin-top:8px">অবস্থা: ${statusLabel(getStatus(g.id))}</div>
+   ${statusButtons(g.id)}
+  </article>
+ `).join("");
+}
+
+function setupCategories(){
+ const categories=[...new Set(vocabulary.map(w=>w.cat))];
+ document.getElementById("categoryFilter").innerHTML=
+ '<option value="all">সব বিভাগ</option>'+
+ categories.map(c=>`<option value="${c}">${c}</option>`).join("");
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  ["vocabulary","sentences","grammar"].forEach(id=>{
+   document.getElementById(id).classList.toggle("hidden",id!==button.dataset.tab);
+  });
+ });
+});
+
+document.getElementById("searchWord").addEventListener("input",renderWords);
+document.getElementById("categoryFilter").addEventListener("change",renderWords);
+document.getElementById("statusFilter").addEventListener("change",renderWords);
+document.getElementById("searchSentence").addEventListener("input",renderSentences);
+
+setupCategories();
+renderWords();
+renderSentences();
+renderGrammar();
+updateStats();
+</script>
+</body>
+</html>
